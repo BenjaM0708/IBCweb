@@ -1,6 +1,7 @@
 import { HomeCarousel } from "../components/SanityCalls/HomeCarrousel"
 import { BsFillGeoAltFill } from 'react-icons/bs'
 import churchMap from "../assets/fotos/church_map.jpg"
+import { HomeEventList } from "../components/SanityCalls/HomeEventList"
 
 export default function Home() {
   return (
@@ -15,13 +16,7 @@ export default function Home() {
       {/* Schedule Section */}
       <section id="horarios" className="scroll-mt-20">
         <div className="grid grid-cols-1 bg-ibc-red-medium lg:min-h-svh lg:grid-cols-[60%_40%]">
-          <div>
-
-          </div>
-
-          <div>
-            
-          </div>
+          <span className="my-3 block h-px w-1/2 bg-ibc-rose"></span>
         </div>
       </section>
 
