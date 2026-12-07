@@ -12,18 +12,18 @@ const altText = defineField({
 
 export default defineType({
     name: 'ministry',
-    title: 'Ministerio',
+    title: 'Ministry',
     type: 'document',
     fields: [
         defineField({
             name: 'title',
-            title: 'Título',
+            title: 'Title',
             type: 'string',
             validation: (rule) => rule.required().max(100),
         }),
         defineField({
             name: 'description',
-            title: 'Descripción',
+            title: 'Description',
             type: 'text',
             rows: 5,
             description: 'Explica qué hace el ministerio, a quién va dirigido y cómo participar.',
@@ -31,7 +31,7 @@ export default defineType({
         }),
         defineField({
             name: 'coverImage',
-            title: 'Imagen principal',
+            title: 'Principal Image',
             type: 'image',
             options: imageOptions,
             fields: [altText],
@@ -39,7 +39,7 @@ export default defineType({
         }),
         defineField({
             name: 'gallery',
-            title: 'Galería opcional',
+            title: 'Optional Gallery',
             type: 'array',
             description: 'Añade hasta cuatro fotos complementarias. Puedes arrastrarlas para cambiar su orden.',
             options: { layout: 'grid' },
@@ -53,7 +53,7 @@ export default defineType({
         }),
         defineField({
             name: 'displayOrder',
-            title: 'Orden en la web',
+            title: 'Display Order',
             type: 'number',
             description: 'Los números más bajos aparecen primero. A igualdad de orden, se ordena por título.',
             initialValue: 100,
@@ -61,7 +61,7 @@ export default defineType({
         }),
     ],
     orderings: [{
-        title: 'Orden en la web',
+        title: 'Display Order',
         name: 'displayOrder',
         by: [{ field: 'displayOrder', direction: 'asc' }, { field: 'title', direction: 'asc' }],
     }],

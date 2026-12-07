@@ -26,7 +26,7 @@
 
   body {
     min-height: 100vh;
-    font-family: var(--font-sans);
+    font-family: var(--font-ibc-text);
   }
 
   img {
@@ -41,7 +41,7 @@
 
 @layer components {
   .ibc-navbar-shell {
-    padding: 20px 30px;
+    padding: 10px 30px;
   }
 
   .ibc-navbar-menu {
@@ -54,6 +54,39 @@
 
   .ibc-footer-links {
     padding: 5px;
+  }
+
+  /* 1. Eyebrow: Texto pequeño + mayúsculas -> necesita mucho aire horizontal (tracking) y altura controlada */
+  .ibc-eyebrow {
+    @apply font-ibc-text text-xs leading-normal font-bold tracking-[.19em] uppercase text-balance;
+  }
+
+  /* 2. Hero Title: Texto gigante -> letras muy juntas (tracking negativo) e interlineado cerrado */
+  .ibc-hero-title {
+    @apply font-ibc-formal text-[clamp(2.65rem,5.8vw,5.6rem)] leading-[1.04] font-medium tracking-[-.06em] text-balance break-words;
+  }
+
+  /* 3. Párrafo Lead: Lectura cómoda -> interlineado amplio (relaxed) y tracking neutro (0em) */
+  .ibc-lead {
+    @apply font-ibc-text text-[clamp(1rem,2vw,1.18rem)] leading-relaxed font-normal tracking-normal text-pretty;
+  }
+
+  /* 4. Base estructural del botón */
+  .ibc-btn {
+    @apply inline-flex min-h-11 w-fit items-center justify-between gap-3 rounded-md px-5 py-3
+           transition-colors duration-300
+           focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current
+           sm:min-h-12 sm:px-6;
+  }
+
+  /* Variante Botón Texto: Interlineado compacto para centrar bien y tracking ligeramente abierto para legibilidad */
+  .ibc-btn-text {
+    @apply font-ibc-text text-sm leading-none font-bold tracking-wide text-nowrap;
+  }
+
+  /* Variante Botón Display: Mayúsculas -> tracking muy amplio (widest) e interlineado cerrado (leading-none) */
+  .ibc-btn-display {
+    @apply font-ibc-formal text-xs leading-none font-semibold tracking-widest uppercase sm:text-sm text-nowrap;
   }
 }
 

@@ -15,7 +15,7 @@ export default function Home() {
 
       {/* Schedule Section */}
       <section id="horarios" className="scroll-mt-20">
-        <div className="grid grid-cols-1 bg-ibc-red-medium lg:min-h-svh lg:grid-cols-[60%_40%]">
+        <div className="grid grid-cols-1 bg-[linear-gradient(125deg,var(--color-ibc-red-dark)_12%,#4d1718_100%)] lg:min-h-svh lg:grid-cols-[60%_40%]">
           <HomeEventList />
         </div>
       </section>
@@ -44,7 +44,8 @@ export default function Home() {
             <a href="https://maps.app.goo.gl/Rtz63vBy7D4cfhDd7?g_st=ac"
               className="group pointer-events-auto mt-2 self-start inline-flex h-11 items-center gap-2 rounded-md
               bg-ibc-red-medium px-6 font-display text-xs font-semibold uppercase tracking-widest text-white
-              ring-1 ring-ibc-red-medium transition-colors duration-300
+              ring-1 ring-ibc-red-medium transition-colors duration-300 
+              focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current
               hover:bg-ibc-cream hover:text-ibc-red-medium
               sm:h-12 sm:px-7 sm:text-sm md:px-8">
               ¿Cómo Llegar?

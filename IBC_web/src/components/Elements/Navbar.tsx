@@ -54,8 +54,8 @@ import ibcLogo from "../../assets/logos/Nombre-IBC-retransmision-B-1024x373.png"
 
   return (
     
-    <nav className={`fixed top-0 inset-x-0 z-50 transition-transform duration-500 backdrop-blur-md ${hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'}`}>
-      <div className="ibc-navbar-shell bg-ibc-gray mx-auto flex items-center justify-between">
+    <nav className={`fixed top-0 inset-x-0 z-50 transition-transform duration-500 ${hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'}`}>
+      <div className="ibc-navbar-shell mx-auto flex items-center justify-between">
 
         <Link to="/" className="font-display text-2xl font-bold flex items-center gap-2">
           <img src={ibcLogo} alt="Iglesia Bautista Calvario" className="h-8 w-auto" />

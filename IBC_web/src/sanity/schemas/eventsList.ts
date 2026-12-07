@@ -44,6 +44,7 @@ export default defineType({
                                             name: 'title',
                                             title: 'Title',
                                             type: 'text',
+                                            rows: 1,
                                             validation: (Rule) => Rule.required()
                                         }),
                                         defineField({
@@ -71,7 +72,8 @@ export default defineType({
                                         defineField({
                                             name: 'description',
                                             title: 'Description',
-                                            type: 'text'
+                                            type: 'text',
+                                            rows: 3
                                         })
                                     ],
                                     preview: {

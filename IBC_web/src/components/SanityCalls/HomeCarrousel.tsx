@@ -81,26 +81,23 @@ export const HomeCarousel = () => {
         <div className="pointer-events-none absolute inset-0 bg-radial-[ellipse_at_center] from-black/45 via-black/70 via-20% to-black/85" />
 
         
-        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-start justify-center px-6 text-white sm:px-10 md:px-16 lg:px-20 xl:px-30">
+        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-start justify-end mb-20 px-6 text-white sm:px-10 md:px-16 lg:px-20 xl:px-30">
 
-            <h1 className="font-ibc-text text-4xl font-bold uppercase tracking-wide text-shadow-lg sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
-                Iglesia Bautista <br />
+            <h1 className="ibc-lead text-4xl leading-[1.05] font-bold uppercase text-shadow-lg sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+                Iglesia<br/>Bautista<br />
                 <span className="text-ibc-red-medium">Calvario</span>
             </h1>
-
-            <p className="mt-3 max-w-xl font-ibc-formal text-base text-white/85 text-shadow-lg sm:mt-4 sm:text-lg md:text-2xl lg:text-3xl">
-                Te damos la bienvenida a que seas parte de nosotros
-            </p>
+            <p className="ibc-lead mt-3 max-w-xl text-shadow-lg sm:mt-4 sm:text-lg md:text-1xl lg:text-2xl">Somos una comunidad reunida alrededor de Jesús<br />¡Te invitamos a conocerlo junto a nosotros!</p>
 
             <span className="my-3 block h-px w-24 bg-ibc-rose sm:w-32 md:w-48 lg:w-64 xl:w-90"></span>
 
             <a href="#como-llegar"
-            className="group pointer-events-auto mt-5 inline-flex h-11 items-center gap-2 rounded-md
+            className="group pointer-events-auto inline-flex h-11 items-center gap-2 rounded-md
             bg-white px-6 font-display text-xs font-semibold uppercase tracking-widest text-ibc-red-medium
             ring-1 ring-white transition-colors duration-300
             hover:bg-ibc-red-medium hover:text-ibc-cream
             focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white
-            sm:mt-6 sm:h-12 sm:px-7 sm:text-sm md:mt-8 md:px-8">
+            sm:mt-3 sm:h-12 sm:px-7 sm:text-sm md:mt-5 md:px-8">
 
                 Visítanos
 
