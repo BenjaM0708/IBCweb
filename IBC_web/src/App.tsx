@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { ScrollTop } from './components/ScrollTop'
 import Home from './pages/Home'
+import Ministries from './pages/Ministries'
 import ErrorPage from './pages/ErrorPage'
 import Navbar from './components/Elements/Navbar'
 import Footer from './components/Elements/Footer'
@@ -19,6 +20,7 @@ function App() {
           <Routes>
             {/* Normal Route */}
             <Route path="/" element={<Home />} />
+            <Route path="/ministerios" element={<Ministries />} />
 
             <Route path="*" element={<ErrorPage />} />
             
