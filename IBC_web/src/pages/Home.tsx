@@ -16,7 +16,7 @@ export default function Home() {
       {/* Schedule Section */}
       <section id="horarios" className="scroll-mt-20">
         <div className="grid grid-cols-1 bg-ibc-red-medium lg:min-h-svh lg:grid-cols-[60%_40%]">
-          <HomeCarousel />
+          <HomeEventList />
         </div>
       </section>
 
