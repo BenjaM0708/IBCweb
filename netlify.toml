@@ -1,0 +1,23 @@
+[build]
+  base = "IBC_web"
+  command = "npm run build"
+  publish = "dist"
+
+[dev]
+  command = "npm --prefix IBC_web run dev -- --port 5173 --strictPort"
+  targetPort = 5173
+
+[[redirects]]
+  from = "/ministerios"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/studio"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/studio/*"
+  to = "/index.html"
+  status = 200

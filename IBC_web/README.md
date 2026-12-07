@@ -1,5 +1,11 @@
 # React + TypeScript + Vite
 
+## Publicar ministerios
+
+Entra en `/studio`, abre **Ministerio** y crea un documento. Completa el título y la descripción. Puedes añadir una imagen principal y hasta cuatro fotos de galería; añade texto alternativo y ajusta el encuadre de cada foto. Si no hay imagen principal, la primera de la galería se usa como portada.
+
+En **Orden en la web**, los números más bajos aparecen primero. Pulsa **Publicar** para que el ministerio aparezca en `/ministerios`. Los borradores no se muestran.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

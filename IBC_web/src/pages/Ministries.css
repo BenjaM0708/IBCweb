@@ -1,0 +1,283 @@
+.ministries-page {
+    padding-top: 72px;
+    background: #faf8f3;
+    color: var(--color-ibc-red-dark);
+    --ministries-serif: 'Cormorant Garamond', Georgia, serif;
+}
+
+.ministries-shell {
+    width: min(calc(100% - 3rem), 74rem);
+    margin-inline: auto;
+}
+
+.ministries-hero {
+    background: linear-gradient(125deg, var(--color-ibc-red-dark) 12%, #4d1718 100%);
+    color: #faf8f3;
+}
+
+.ministries-hero-inner {
+    display: grid;
+    align-items: center;
+    gap: clamp(1.75rem, 5vw, 5rem);
+    padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.ministries-kicker {
+    color: var(--color-ibc-red-medium);
+    font: 700 .72rem/1.5 var(--font-ibc-text);
+    letter-spacing: .19em;
+    text-transform: uppercase;
+}
+
+.ministries-hero .ministries-kicker {
+    color: var(--color-ibc-rose);
+}
+
+.ministries-page h1,
+.ministries-page h2,
+.ministries-page h3 {
+    font-family: var(--ministries-serif);
+    font-weight: 500;
+    line-height: 1.04;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.ministries-page h1 {
+    margin-block: .9rem 1.4rem;
+    font-size: clamp(2.65rem, 5.8vw, 5.6rem);
+    letter-spacing: -.06em;
+    overflow-wrap: normal;
+}
+
+.ministries-hero h1 em {
+    color: var(--color-ibc-cream);
+}
+
+.ministries-intro {
+    max-width: 32ch;
+    color: #eee2db;
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    line-height: 1.65;
+}
+
+.ministries-button {
+    display: inline-flex;
+    min-height: 46px;
+    width: fit-content;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    padding: .65rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    font: 700 .86rem/1.4 var(--font-ibc-text);
+    transition: background-color .2s, color .2s;
+}
+
+.ministries-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.ministries-button-light {
+    margin-top: 1.65rem;
+    border-color: var(--color-ibc-rose);
+    color: var(--color-ibc-cream);
+}
+
+.ministries-button-light:hover {
+    background: var(--color-ibc-cream);
+    color: var(--color-ibc-red-dark);
+}
+
+.ministries-button-dark {
+    border-color: var(--color-ibc-red-medium);
+    background: var(--color-ibc-red-medium);
+    color: white;
+}
+
+.ministries-button-dark:hover {
+    background: var(--color-ibc-red-dark);
+}
+
+.ministries-hero-figure {
+    display: grid;
+    gap: .8rem;
+    min-width: 0;
+    border: 1px solid #c0978d66;
+    padding: .6rem .6rem .8rem;
+}
+
+.ministries-hero-figure img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.46;
+    object-fit: cover;
+}
+
+.ministries-hero-figure figcaption {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    color: var(--color-ibc-cream);
+    font-size: .68rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.ministries-hero-figure figcaption span {
+    width: 1.5rem;
+    height: 1px;
+    background: var(--color-ibc-rose);
+}
+
+.ministries-directory {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    scroll-margin-top: 6rem;
+}
+
+.ministries-directory-header {
+    margin-bottom: 2rem;
+}
+
+.ministries-page h2 {
+    margin-block: .6rem .7rem;
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    letter-spacing: -.045em;
+}
+
+.ministries-directory-header > :last-child,
+.ministries-description,
+.ministries-notice span {
+    color: var(--color-ibc-gray);
+    line-height: 1.65;
+}
+
+.ministries-entry,
+.ministries-skeleton {
+    display: grid;
+    align-items: start;
+    gap: clamp(1.4rem, 5vw, 4.5rem);
+    border-top: 1px solid var(--color-ibc-rose);
+    padding-block: clamp(1.6rem, 4.5vw, 3.5rem);
+}
+
+.ministries-list > li:last-child {
+    border-bottom: 1px solid var(--color-ibc-rose);
+}
+
+.ministries-index {
+    width: fit-content;
+    margin-bottom: .8rem;
+    padding-bottom: .3rem;
+    border-bottom: 1px solid currentColor;
+    color: var(--color-ibc-red-medium);
+    font: 700 .75rem/1.4 var(--font-ibc-text);
+    letter-spacing: .1em;
+}
+
+.ministries-page h3 {
+    margin-bottom: .85rem;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: -.045em;
+}
+
+.ministries-description {
+    max-width: 55ch;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.ministries-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .55rem;
+    margin-top: .55rem;
+}
+
+.ministries-entry-media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.ministries-photo-placeholder {
+    display: grid;
+    aspect-ratio: 4 / 3;
+    place-items: center;
+    background: repeating-linear-gradient(135deg, #efe7dc, #efe7dc 16px, #f3ebe1 16px, #f3ebe1 32px);
+    color: var(--color-ibc-red-medium);
+    font-size: 2.4rem;
+}
+
+.ministries-notice {
+    display: grid;
+    justify-items: start;
+    gap: .65rem;
+    padding: clamp(1.4rem, 4vw, 2.5rem);
+    border: 1px solid #c0978d88;
+    border-left: 3px solid var(--color-ibc-red-medium);
+    background: #f5eee5;
+}
+
+.ministries-notice p {
+    font: 500 clamp(1.35rem, 3vw, 1.8rem)/1.2 var(--ministries-serif);
+}
+
+.ministries-notice > svg {
+    color: var(--color-ibc-red-medium);
+    font-size: 1.45rem;
+}
+
+.ministries-skeleton > div:last-child {
+    aspect-ratio: 4 / 3;
+    background: #eee6dc;
+}
+
+.ministries-skeleton div > span {
+    display: block;
+    width: 90%;
+    height: .8rem;
+    margin-block: .75rem;
+    background: #eee6dc;
+}
+
+.ministries-skeleton div > span:first-child { width: 40%; height: 2rem; }
+.ministries-skeleton div > span:last-child { width: 65%; }
+
+.ministries-visit {
+    border-top: 1px solid #c0978d66;
+    background: var(--color-ibc-cream);
+}
+
+.ministries-visit-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+    padding-block: clamp(2.25rem, 5vw, 4rem);
+}
+
+.ministries-visit h2 { margin-bottom: 0; }
+
+@media (min-width: 48rem) {
+    .ministries-hero-inner {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    }
+
+    .ministries-entry,
+    .ministries-skeleton {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+    }
+
+    .ministries-list > li:nth-child(even) .ministries-entry-media { order: -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ministries-button { transition: none; }
+}
