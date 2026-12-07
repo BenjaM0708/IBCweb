@@ -77,7 +77,7 @@ export default defineType({
                                     preview: {
                                         select: {
                                             title: 'title',
-                                            subtitle: 'datatime'
+                                            subtitle: 'datetime'
                                         },
                                         prepare({ title, subtitle }) {
                                             return {

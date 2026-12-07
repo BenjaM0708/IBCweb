@@ -44,10 +44,8 @@ import ibcLogo from "../../assets/logos/Nombre-IBC-retransmision-B-1024x373.png"
       return () => window.removeEventListener("scroll", handleScroll);
     }, [menuOpen]);
 
-    useEffect(() => {
-      setMenuOpen(false);
-    }, [pathLocation]);
-    
+    const closeMenu = () => setMenuOpen(false)
+
     const theme = {
       pathTrue: 'w-full',
       pathFalse: "origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100",
@@ -70,11 +68,11 @@ import ibcLogo from "../../assets/logos/Nombre-IBC-retransmision-B-1024x373.png"
           ${menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}
         `}>
           <div className="ibc-navbar-menu flex flex-col gap-1 bg-ibc-cream">
-            <Link to="/conoce" className="py-2 text-lg text-shadow-black transition-colors hover:text-ibc-red-dark">Conócenos</Link>
-            <Link to="/recursos" className="py-2 text-lg text-shadow-black transition-colors hover:text-ibc-red-dark">Recursos</Link>
-            <Link to="/ministerios" className="py-2 text-lg text-shadow-black transition-colors hover:text-ibc-red-dark">Ministerios</Link>
-            <Link to="/involucramiento" className="py-2 text-lg text-shadow-black transition-colors hover:text-ibc-red-dark">Involúcrate</Link>
-            <Link to="/visita" className="py-2 text-lg text-shadow-black transition-colors hover:text-ibc-red-dark">Visítanos</Link>
+            <Link to="/conoce" onClick={closeMenu} className="py-2 text-lg text-shadow-black transition-colors hover:text-ibc-red-dark">Conócenos</Link>
+            <Link to="/recursos" onClick={closeMenu} className="py-2 text-lg text-shadow-black transition-colors hover:text-ibc-red-dark">Recursos</Link>
+            <Link to="/ministerios" onClick={closeMenu} className="py-2 text-lg text-shadow-black transition-colors hover:text-ibc-red-dark">Ministerios</Link>
+            <Link to="/involucramiento" onClick={closeMenu} className="py-2 text-lg text-shadow-black transition-colors hover:text-ibc-red-dark">Involúcrate</Link>
+            <Link to="/visita" onClick={closeMenu} className="py-2 text-lg text-shadow-black transition-colors hover:text-ibc-red-dark">Visítanos</Link>
           </div>
         </div>
         

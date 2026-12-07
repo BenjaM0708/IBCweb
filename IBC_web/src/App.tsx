@@ -10,32 +10,37 @@ import Footer from './components/Elements/Footer'
 
 const StudioPage = lazy(() => import('./sanity/StudioPage').then((module) => ({ default:module.StudioPage})))
 
+function SiteLayout() {
+  return (
+    <div className='bg-white min-h-screen flex flex-col'>
+      <Navbar />
+      <main className='grow'>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/ministerios" element={<Ministries />} />
+          <Route path="*" element={<ErrorPage />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
 function App() {
   return (
     <BrowserRouter>
       <ScrollTop />
-      <div className='bg-white min-h-screen flex flex-col'>
-        <Navbar />
-        <main className='grow'>
-          <Routes>
-            {/* Normal Route */}
-            <Route path="/" element={<Home />} />
-            <Route path="/ministerios" element={<Ministries />} />
-
-            <Route path="*" element={<ErrorPage />} />
-            
-            {/* Studio Route (importante el *) */}
-            <Route path="/studio/*" 
-              element={
-                <Suspense fallback={<div className='p-8 text-center'>Cargando Sanity Studio...</div>}>
-                  <StudioPage />
-                </Suspense>
-              } 
-            />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
+      <Routes>
+        <Route
+          path="/studio/*"
+          element={
+            <Suspense fallback={<div className='p-8 text-center'>Cargando Sanity Studio...</div>}>
+              <StudioPage />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={<SiteLayout />} />
+      </Routes>
     </BrowserRouter>
   )
 }

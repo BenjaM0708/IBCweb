@@ -6,28 +6,47 @@ export const PostList = () => {
 
 const [ posts, setPosts ] = useState<Post[]>([])
 const [ loading, setLoading ] = useState(true)
+const [ hasError, setHasError ] = useState(false)
+const [ attempt, setAttempt ] = useState(0)
 
     useEffect(()=>{
+        const controller = new AbortController()
 
         const fetchPost = async () => {
             try {
                 setLoading(true)
-                const query = `*[_type == "post" && !(_id in path('drafts.**'))] | order(_createdAt desc)`
+                setHasError(false)
+                const query = `*[_type == "post"] | order(_createdAt desc)`
 
-                const data = await client.fetch<Post[]>(query)
-                setPosts(data)
+                const data = await client.fetch<Post[]>(query, {}, { perspective: 'published', signal: controller.signal })
+                if (!controller.signal.aborted) setPosts(data)
             } catch(error) {
-                console.log('Something was Wrong', error)
+                if (!controller.signal.aborted) {
+                    console.error('Error loading posts', error)
+                    setHasError(true)
+                }
             } finally {
-                setLoading(false)
+                if (!controller.signal.aborted) setLoading(false)
             }
         }
        
         fetchPost()
-    }, [])
+        return () => controller.abort()
+    }, [attempt])
 
     if(loading){
         return <div className="text-center py-10 text-ibc-gray">Loading...</div>
+    }
+
+    if (hasError) {
+        return (
+            <div className="text-center py-10 text-ibc-gray" role="status">
+                <p>No se pudieron cargar los artículos.</p>
+                <button type="button" className="mt-4 underline" onClick={() => setAttempt((previous) => previous + 1)}>
+                    Volver a intentar
+                </button>
+            </div>
+        )
     }
 
     return(

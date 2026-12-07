@@ -9,23 +9,28 @@ export const HomeCarousel = () => {
     const [hasError, setHasError] = useState(false)
 
     useEffect(() => {
+        const controller = new AbortController()
+
         const fetchCarousels = async () => {
             try {
                 setLoading(true)
                 setHasError(false)
-                const query = `*[_type == "carousel" && !(_id in path('drafts.**'))] | order(_createdAt desc)`
+                const query = `*[_type == "carousel" && title == "Home Carousel"] | order(_createdAt desc)`
                 
-                const data = await client.fetch<Carousel[]>(query)
-                setCarousels(data)
+                const data = await client.fetch<Carousel[]>(query, {}, { perspective: 'published', signal: controller.signal })
+                if (!controller.signal.aborted) setCarousels(data)
             } catch (error) {
-                console.error('Error loading home carousel', error)
-                setHasError(true)
+                if (!controller.signal.aborted) {
+                    console.error('Error loading home carousel', error)
+                    setHasError(true)
+                }
             } finally {
-                setLoading(false)
+                if (!controller.signal.aborted) setLoading(false)
             }
         }
 
         fetchCarousels()
+        return () => controller.abort()
     }, [])
 
     const homeCarousel = carousels.find((c) => c.title === 'Home Carousel')
