@@ -13,7 +13,7 @@ export const HomeEventList = () => {
             try {
                 setLoading(true)
                 setHasError(false)
-                const query = `*[_type == "carousel" && title == "Upcoming Events" && !(_id in path('drafts.**'))][0]`
+                const query = `*[_type == "eventList" && title == "Upcoming Events" && !(_id in path('drafts.**'))][0]`
                 const data = await client.fetch<EventList | null>(query)
 
                 setEventList(data)
