@@ -55,10 +55,18 @@ export default function Home() {
           </div>
 
           <div className="order-1 px-5 pt-8 sm:px-8 lg:order-2 lg:px-0 lg:py-0">
-            <img 
+            {/*<img 
               className="h-64 w-full rounded-xl object-cover sm:h-80 md:h-112.5 lg:h-full lg:rounded-none lg:min-h-137.5"
               src={churchMap}
               alt="Iglesia en el mapa" />
+            */}
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2007.9288110097234!2d-3.650326356107915!3d40.45888538074544!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd422ed912d14771%3A0xb432d2385410dfbb!2sIglesia%20Bautista%20Calvario%20Madrid!5e0!3m2!1ses!2ses!4v1796766442092!5m2!1ses!2ses"
+        
+              className="border-0 h-full w-full"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"></iframe>
           </div>
 
         </div>
