@@ -6,9 +6,10 @@
 
 @theme {
   --color-ibc-blue: #b0c3c9;
-  --color-ibc-cream: #eceac7;
-  --color-ibc-rose: #c0978d;
+  --color-ibc-cream: #F5C753;
+  --color-ibc-rose: #F5C753;
   --color-ibc-gray: #5d5e62;
+  --color-ibc-gray-light: #CFCCCC;
 
   --color-ibc-red-medium: #972426;
   --color-ibc-red-dark: #1C0C0C;

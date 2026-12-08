@@ -52,11 +52,11 @@ export const HomeEventList = () => {
     if (hasError) return <div className={heroBox}>No se pudieron cargar los anuncios. Inténtalo más tarde.</div>
 
     return (
-        <div className="flex flex-col justify-center px-5 py-16 md:px-10 lg:px-14 lg:py-24">
+        <div className="flex flex-col justify-center px-5 py-8 md:px-10 lg:px-14 lg:py-12">
             <div className="flex items-center justify-between gap-4">
             {/* text-white: el fondo de la sección es ibc-red-medium */}
-            <h2 className="font-ibc-text text-lg font-bold tracking-wide text-white sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl">
-                Próximos eventos
+            <h2 className="font-ibc-formal text-xl font-bold tracking-wide text-black sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl">
+                Próximos<br/><em>eventos</em>
             </h2>
 
             <div className="flex shrink-0 gap-2">
@@ -78,31 +78,51 @@ export const HomeEventList = () => {
             <div className="relative mt-8 w-full select-none md:mt-10">
             <div>
                 {!homeEventList?.dates?.length ? (
-                <p className="py-10 text-center text-white/70">No hay ningún anuncio</p>
+                <p className="py-10 text-center text-black">No hay ningún anuncio</p>
                 ) : (
                 <div ref={eventsScroller} className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth scrollbar-none pb-4 md:gap-6 [&::-webkit-scrollbar]:hidden">
-                    {homeEventList?.dates?.map((dateGroup) => (
-                    <div key={dateGroup._key} className="w-[85%] shrink-0 bg-black rounded-lg snap-start sm:w-80 lg:w-96">
-                        <div className="p-5">
-                            <p className="ibc-eyebrow text-white">{dateGroup.date}</p>
-                            <span className="my-3 block h-px w-1/2 bg-ibc-rose"></span>
+                    {homeEventList?.dates?.map((dateGroup) => {
+                        const numberDate = (value:string) => {
+                            const [year, month, day] = value.split('-').map(Number)
+                            return new Date(year, month - 1, day)
+                        }
 
-                            <div className="w-[80%] shrink-0 overflow-y-auto">
-                            {dateGroup.events?.map((event) => (
-                                <div key={event._key} className="mt-5 first:mt-0">
-                                <h3 className="font-ibc-text text-base font-bold text-ibc-cream md:text-lg">
-                                    {event.title}
-                                </h3>
-                                <p className="mt-1 text-sm leading-relaxed text-white/80 md:text-base">
-                                    {event.description}
-                                </p>
-                                <p className="ibc-eyebrow mt-2 text-ibc-rose">{event.datetime}</p>
+                        const d = dateGroup.date ? numberDate(dateGroup.date) : null
+
+                        return (
+                             <div key={dateGroup._key} className="w-[85%] shrink-0 bg-white shadow-sm rounded-xs snap-start sm:w-80 lg:w-96">
+                                <div className="p-5">
+                                <div className="flex items-center gap-3">
+                                    <p className="font-ibc-formal text-5xl leading-none font-medium text-black">{d?.getDate()}</p>
+                                    <div className="flex flex-col leading-tight">
+                                    <p className="">{d?.toLocaleDateString('es', {month: 'long', year: 'numeric'})}</p>
+                                    <p className="font-bold capitalize">{d?.toLocaleDateString('es', {weekday: 'long'})}</p>
+                                    </div>
                                 </div>
-                            ))}
+                                <span className="my-3 block h-px w-1/2 bg-ibc-cream"></span>
+
+                                <div className="w-[80%] shrink-0 overflow-y-auto">
+                                    {dateGroup.events?.map((event) => {
+                                    const t = event.datetime ? new Date(event.datetime) : null
+
+                                    return (
+                                        <div key={event._key} className="mt-5 first:mt-0">
+                                        <h3 className="font-ibc-text text-base font-bold text-black md:text-lg">
+                                            {event.title}
+                                        </h3>
+                                        <p className="mt-1 text-sm leading-relaxed text-black md:text-base">
+                                            {event.description}
+                                        </p>
+                                        <p className="ibc-lead mt-2 text-sm text-ibc-red-medium md:text-base">
+                                            {t?.toLocaleTimeString('es', {hour: 'numeric', minute: '2-digit', hour12: true})}
+                                        </p>
+                                        </div>
+                                    )
+                                    })}
+                                </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                    ))}
+                    )})}
                 </div>
                 )}
             </div>
