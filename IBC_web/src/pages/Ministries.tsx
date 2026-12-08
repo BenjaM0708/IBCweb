@@ -103,7 +103,7 @@ export default function Ministries() {
     }
 
     return (
-        <div className="bg-[#faf8f3] pt-18 text-ibc-red-dark">
+        <div className="bg-[#faf8f3] pt-13 text-ibc-red-dark">
             <header className="bg-[linear-gradient(125deg,var(--color-ibc-red-dark)_12%,#4d1718_100%)] text-[#faf8f3]">
                 <div className="mx-auto grid w-[calc(100%-3rem)] max-w-296 items-center gap-[clamp(1.75rem,5vw,5rem)] py-[clamp(3rem,6vw,6rem)] md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
                     <div>
