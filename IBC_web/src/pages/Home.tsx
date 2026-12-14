@@ -1,6 +1,6 @@
 import { HomeCarousel } from "../components/SanityCalls/HomeCarrousel"
 import { BsFillGeoAltFill } from 'react-icons/bs'
-import churchMap from "../assets/fotos/church_map.jpg"
+/*import churchMap from "../assets/fotos/church_map.jpg"*/
 import { HomeEventList } from "../components/SanityCalls/HomeEventList"
 
 export default function Home() {
